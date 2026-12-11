@@ -1,25 +1,21 @@
 class Solution {
 public:
     vector<int> sortEvenOdd(vector<int>& nums) {
-        vector<int> odd;
-        vector<int> even;
-        for(int i = 0;i<nums.size();i++){
-            if(i % 2 == 0){
-                even.push_back(nums[i]);
-            }else{
-                odd.push_back(nums[i]);
-            }
-        }
-
-        sort(even.begin(),even.end());
-        sort(odd.rbegin(),odd.rend());
-
-        int i = 0,j = 0;
-        for(int n = 0;n<nums.size();n++){
-            if(n%2 == 0){
-                nums[n] = even[i++];
-            }else{
-                nums[n] = odd[j++];
+        int n = nums.size();
+        for(int i = 0;i<n;i++){
+            bool even = (i %2 == 0)? true:false;
+            for(int j = i+1;j<n;j++){
+                if(i % 2 == j % 2){
+                    if(even){
+                        if(nums[i] > nums[j]){
+                            swap(nums[i],nums[j]);
+                        }
+                    }else{
+                        if(nums[i] < nums[j]){
+                            swap(nums[i],nums[j]);
+                        }
+                    }
+                }
             }
         }
 
