@@ -1,35 +1,41 @@
-#include <unordered_map>
-#include <vector>
-using namespace std;
-
 class Solution {
 public:
     long long numberOfPairs(vector<int>& nums1, vector<int>& nums2, int k) {
-        unordered_map<int, long long> freq2;
-        freq2.reserve(nums2.size() * 2);
-        for (int n2 : nums2) {
-            freq2[n2]++;
-        }
-
-        long long count = 0;
-        for (int n1 : nums1) {
-            if (n1 % k != 0) continue;
-            int target = n1 / k;
-
-            for (int d = 1; 1LL * d * d <= target; d++) {
-                if (target % d == 0) {
-                    auto it = freq2.find(d);
-                    if (it != freq2.end()) count += it->second;
-
-                    int pairDiv = target / d;
-                    if (pairDiv != d) {
-                        auto it2 = freq2.find(pairDiv);
-                        if (it2 != freq2.end()) count += it2->second;
-                    }
-                }
+        int limit = 0;
+        for(int x : nums1){
+            if(x%k == 0 && limit < x/k){
+                limit = x/k;
             }
         }
 
-        return count;
+        if(limit == 0)return 0;
+
+        vector<int> freq1(limit+1,0);
+        vector<int> freq2(limit+1,0);
+
+        for (int x : nums1) {
+            if (x % k == 0) {
+                freq1[x / k]++;
+            }
+        }
+        for (int x : nums2) {
+            if (x <= limit) {
+                freq2[x]++;
+            }
+        }
+
+        long long answer = 0;
+        for (int divisor = 1; divisor <= limit; ++divisor) {
+            if (freq2[divisor] == 0) {
+                continue;
+            }
+            long long count = 0;
+            for (int multiple = divisor; multiple <= limit; multiple += divisor) {
+                count += freq1[multiple];
+            }
+            answer += count * freq2[divisor];
+        }
+
+        return answer;
     }
 };
