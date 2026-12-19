@@ -1,16 +1,15 @@
 class Solution {
 public:
     bool isPrefixString(string s, vector<string>& words) {
-        string current = "";
-        for (const string& word : words) {
-            current += word;
-            if (current == s) {
-                return true;
-            }
-            if (current.size() > s.size()) {
-                return false;
+        string x="";
+        for(int i=0;i<words.size();i++)
+        {
+            x+=words[i];
+            if(x==s)
+            {
+                return 1;
             }
         }
-        return false;
+        return 0;
     }
 };
